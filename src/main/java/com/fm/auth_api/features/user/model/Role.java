@@ -1,4 +1,4 @@
-package com.fm.auth_api.user;
+package com.fm.auth_api.features.user.model;
 
 
 

@@ -1,31 +1,32 @@
-package com.fm.auth_api.controller;
+package com.fm.auth_api.features.user;
 
 
-import com.fm.auth_api.user.UserService;
-import jakarta.validation.constraints.Email;
+import com.fm.auth_api.features.user.model.RegisterRequest;
+import com.fm.auth_api.features.user.model.UpdateRequest;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.Set;
-
 @RestController
 @RequestMapping("/api/users")
 @Validated
 public class UserController {
 
-    private record UpdateRequest(String name,
-                                 @Email String email,
-                                 String newPassword,
-                                 Set<String> roles) {}
 
     private final UserService userService;
 
     public UserController(UserService userService) {
         this.userService = userService;
     }
+
+    @PostMapping("/register")
+    public ResponseEntity<?> register(@RequestBody RegisterRequest req) {
+        var user = userService.register(req.name(), req.email(), req.password(), req.roles());
+        return ResponseEntity.ok(user);
+    }
+
 
     @PutMapping("/me")
     public ResponseEntity<?> updateMe(@AuthenticationPrincipal UserDetails principal,

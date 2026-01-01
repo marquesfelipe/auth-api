@@ -2,24 +2,24 @@ spring:
   application:
     name:auth-api
   datasource:
-    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/authdb}
-    username: ${SPRING_DATASOURCE_USERNAME:auth_user}
-    password: ${SPRING_DATASOURCE_PASSWORD:secret}
+    url: ${SPRING_DATASOURCE_URL}
+    username: ${SPRING_DATASOURCE_USERNAME}
+    password: ${SPRING_DATASOURCE_PASSWORD}
     driver-class-name: org.postgresql.Driver
   jpa:
     hibernate:
-      ddl-auto: ${SPRING_JPA_HIBERNATE_DDL_AUTO:update}
+      ddl-auto: ${SPRING_JPA_HIBERNATE_DDL_AUTO}
     properties:
       hibernate:
-        format_sql: true
+        format_sql: ${SPRING_JPA_HIBERNATE_FORMAT_SQL}
 
 
 server:
   port: ${SERVER_PORT:8080}
 
 jwt:
-  issuer: ${JWT_ISSUER:auth-api}
-  audience: ${JWT_AUDIENCE:external-apis}
-  expires-minutes: ${JWT_EXPIRES_MINUTES:60}
+  issuer: ${JWT_ISSUER}
+  audience: ${JWT_AUDIENCE}
+  expires-minutes: ${JWT_EXPIRES_MINUTES}
   key:
-    generate-on-start: ${JWT_KEY_GENERATE_ON_START:true}
+    generate-on-start: ${JWT_KEY_GENERATE_ON_START}

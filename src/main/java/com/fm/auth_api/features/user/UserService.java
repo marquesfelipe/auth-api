@@ -1,6 +1,10 @@
-package com.fm.auth_api.user;
+package com.fm.auth_api.features.user;
 
 
+import com.fm.auth_api.features.user.model.Role;
+import com.fm.auth_api.features.user.model.User;
+import com.fm.auth_api.features.user.repository.RoleRepository;
+import com.fm.auth_api.features.user.repository.UserRepository;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;

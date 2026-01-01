@@ -1,8 +1,8 @@
-package com.fm.auth_api.controller;
+package com.fm.auth_api.features.key;
 
 
 
-import com.fm.auth_api.crypto.RsaKeyProvider;
+import com.fm.auth_api.shared.crypto.RsaKeyProvider;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -28,7 +28,6 @@ public class KeyController {
     @GetMapping(value = "/.well-known/jwks.json", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<?> getJwks() {
         var pub = keyProvider.getPublicKey();
-        // n e e em Base64URL sem padding
         String n = base64Url(pub.getModulus());
         String e = base64Url(pub.getPublicExponent());
 

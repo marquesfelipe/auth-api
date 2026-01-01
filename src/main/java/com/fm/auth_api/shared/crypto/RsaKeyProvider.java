@@ -1,9 +1,9 @@
-package com.fm.auth_api.crypto;
+package com.fm.auth_api.shared.crypto;
 
 
 import jakarta.annotation.PostConstruct;
 import org.springframework.stereotype.Component;
-import com.fm.auth_api.config.JwtConfig;
+import com.fm.auth_api.shared.config.JwtConfig;
 
 import java.security.*;
 import java.security.interfaces.RSAPrivateKey;

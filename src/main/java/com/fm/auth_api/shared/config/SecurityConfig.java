@@ -1,7 +1,7 @@
-package com.fm.auth_api.config;
+package com.fm.auth_api.shared.config;
 
-import com.fm.auth_api.jwt.JwtAuthenticationFilter;
-import com.fm.auth_api.user.UserService;
+import com.fm.auth_api.shared.jwt.JwtAuthenticationFilter;
+import com.fm.auth_api.features.user.UserService;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -40,7 +40,7 @@ public class SecurityConfig {
         http
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers(HttpMethod.POST, "/api/auth/register").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/users/register").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/auth/login").permitAll()
                         .requestMatchers(HttpMethod.GET, "/.well-known/jwks.json").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/auth/public-key").permitAll()

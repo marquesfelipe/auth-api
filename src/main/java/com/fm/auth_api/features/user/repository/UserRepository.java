@@ -1,7 +1,8 @@
-package com.fm.auth_api.user;
+package com.fm.auth_api.features.user.repository;
 
 
 
+import com.fm.auth_api.features.user.model.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;

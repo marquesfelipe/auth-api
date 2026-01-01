@@ -1,11 +1,11 @@
-package com.fm.auth_api.jwt;
+package com.fm.auth_api.shared.jwt;
 
 
 import com.auth0.jwt.JWT;
 import com.auth0.jwt.algorithms.Algorithm;
-import com.fm.auth_api.config.JwtConfig;
-import com.fm.auth_api.crypto.RsaKeyProvider;
-import com.fm.auth_api.user.Role;
+import com.fm.auth_api.shared.config.JwtConfig;
+import com.fm.auth_api.shared.crypto.RsaKeyProvider;
+import com.fm.auth_api.features.user.model.Role;
 import org.springframework.stereotype.Service;
 
 import java.time.Instant;

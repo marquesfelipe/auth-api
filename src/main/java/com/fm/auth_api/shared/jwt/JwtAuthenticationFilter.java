@@ -1,12 +1,12 @@
-package com.fm.auth_api.jwt;
+package com.fm.auth_api.shared.jwt;
 
 
 import com.auth0.jwt.JWT;
 import com.auth0.jwt.interfaces.DecodedJWT;
 import com.auth0.jwt.interfaces.JWTVerifier;
 import com.auth0.jwt.algorithms.Algorithm;
-import com.fm.auth_api.crypto.RsaKeyProvider;
-import com.fm.auth_api.user.UserService;
+import com.fm.auth_api.shared.crypto.RsaKeyProvider;
+import com.fm.auth_api.features.user.UserService;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;

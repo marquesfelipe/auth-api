@@ -1,4 +1,4 @@
-package com.fm.auth_api.config;
+package com.fm.auth_api.shared.config;
 
 
 import org.springframework.boot.context.properties.ConfigurationProperties;
