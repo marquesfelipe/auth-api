@@ -14,8 +14,31 @@ public class JwtConfig {
 
     public static class KeyConfig {
         private boolean generateOnStart = true;
-        public boolean isGenerateOnStart() { return generateOnStart; }
-        public void setGenerateOnStart(boolean generateOnStart) { this.generateOnStart = generateOnStart; }
+        private String publicKey;
+        private String privateKey;
+
+        public boolean isGenerateOnStart() {
+            return generateOnStart;
+        }
+        public void setGenerateOnStart(boolean generateOnStart) {
+            this.generateOnStart = generateOnStart;
+        }
+
+        public String getPrivateKey() {
+            return privateKey;
+        }
+
+        public void setPrivateKey(String privateKey) {
+            this.privateKey = privateKey;
+        }
+
+        public String getPublicKey() {
+            return publicKey;
+        }
+
+        public void setPublicKey(String publicKey) {
+            this.publicKey = publicKey;
+        }
     }
 
     public String getIssuer() { return issuer; }

@@ -23,3 +23,5 @@ jwt:
   expires-minutes: ${JWT_EXPIRES_MINUTES}
   key:
     generate-on-start: ${JWT_KEY_GENERATE_ON_START}
+    public-key: ${JWT_PUBLIC_KEY}
+    private-key: ${JWT_PRIVATE_KEY}
